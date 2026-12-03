@@ -30,6 +30,22 @@ Caption
 ```
 
 
+### Empty blocks
+A block with no content can be written in one line with the empty marker (`>` by default)
+right after the slashes, followed by a space. The rest of the line is kept as the block header, delimiters included:
+
+```markdown
+///> check | lines('notes.txt') >= 3
+```
+
+Will be converted to:
+
+```markdown
+/// check | lines('notes.txt') >= 3
+///
+```
+
+
 ## Installation
 Install the extension via pip:
 
@@ -58,6 +74,8 @@ The extension supports the following options:
 - `exclude_blocks`: A list of block types to exclude from processing. Default is `['html']`.
 - `delimiter`: The delimiter used to separate the block and the content. Default is `:`.
 - `block_delimiter`: A dictionary mapping block types to their own default delimiter, overriding `delimiter` for those blocks. Default is `{}`.
+- `empty_marker`: The character after the slashes that marks an empty block. Default is `>`.
+  Set it to an empty string to disable empty blocks and use `>` as a regular delimiter.
 
 For example, to use `!` as the delimiter for `caption` blocks only:
 

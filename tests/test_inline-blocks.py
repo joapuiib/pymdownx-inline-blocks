@@ -258,3 +258,65 @@ def test_blocks_after_fenced_code_are_processed():
     html = convert(input_text)
     assert "/// caption: Inside" in html
     assert "<p>Outside</p>" in html
+
+
+def test_empty_block():
+    input_text = "///> check | commitOnly('HEAD', 'a.txt')"
+    expected = "\n".join([
+        "/// check | commitOnly('HEAD', 'a.txt')",
+        "///"
+    ])
+    assert render(input_text) == expected
+
+
+def test_empty_block_without_modifiers():
+    input_text = "///> separator"
+    expected = "\n".join([
+        "/// separator",
+        "///"
+    ])
+    assert render(input_text) == expected
+
+
+def test_empty_block_ignores_delimiters():
+    input_text = "///> check | lines('a.txt') >= 3 - 1 : x"
+    expected = "\n".join([
+        "/// check | lines('a.txt') >= 3 - 1 : x",
+        "///"
+    ])
+    assert render(input_text) == expected
+
+
+def test_empty_block_indentation_and_slashes():
+    input_text = "    ////> check | repo()"
+    expected = "\n".join([
+        "    //// check | repo()",
+        "    ////"
+    ])
+    assert render(input_text) == expected
+
+
+def test_empty_block_excluded():
+    input_text = "///> html | div"
+    assert render(input_text) == input_text
+
+
+def test_config_empty_marker():
+    md = markdown.Markdown(extensions=[InlineBlockExtension(empty_marker="~")])
+    input_text = "///~ check | repo()"
+    expected = "\n".join([
+        "/// check | repo()",
+        "///"
+    ])
+    assert render(input_text, md) == expected
+
+
+def test_disable_empty_marker():
+    md = markdown.Markdown(extensions=[InlineBlockExtension(empty_marker="")])
+    input_text = "///> caption | x > Content"
+    expected = "\n".join([
+        "/// caption | x",
+        "Content",
+        "///"
+    ])
+    assert render(input_text, md) == expected
